@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+.vite/
+
+# Scratch data folder of a trial copy started from the project folder. Never published.
+data/

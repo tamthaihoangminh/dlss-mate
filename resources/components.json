@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "notes": "Every file DLSS Mate places in a game folder is listed here with a pinned SHA-256. Change a hash only after verifying the new file yourself.",
+  "components": {
+    "reshade": {
+      "label": "ReShade 6.8.0 with full add-on support",
+      "version": "6.8.0",
+      "publisher": "ReShade",
+      "sourcePage": "https://reshade.me/",
+      "url": "https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe",
+      "fileName": "ReShade_Setup_6.8.0_Addon.exe",
+      "sha256": "afe4c8f13048306307983b8b3d41d5bf00a86820440b0e57dea10950e1176445",
+      "bytes": 4318424,
+      "container": "zip",
+      "signed": false,
+      "files": [
+        {
+          "entry": "ReShade64.dll",
+          "output": "dxgi.dll",
+          "sha256": "0cee63f9c9f13f3ac909c5b4903f4dbb4b719a7ab3b4f13b0deaf83c814b94f7",
+          "signer": null
+        }
+      ]
+    },
+    "streamline": {
+      "label": "NVIDIA Streamline 2.14.16",
+      "version": "2.14.16",
+      "publisher": "NVIDIA",
+      "sourcePage": "https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+      "fileName": "streamline-sdk-v2.14.16.zip",
+      "sha256": "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b",
+      "bytes": 276016170,
+      "container": "zip",
+      "files": [
+        {
+          "entry": "bin/x64/sl.common.dll",
+          "output": "sl.common.dll",
+          "sha256": "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.deepdvc.dll",
+          "output": "sl.deepdvc.dll",
+          "sha256": "2d493dccfefdc0580deb85afc65e70ae36adf77c6dd3c745c60623d9b8ac54f9",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.directsr.dll",
+          "output": "sl.directsr.dll",
+          "sha256": "e3bbaf3e5eb906a63b3f00413c2d1c4c585ab3a2ee1946fcfa9ee2d804001c8e",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.dlss.dll",
+          "output": "sl.dlss.dll",
+          "sha256": "18871eea87c90345da97d8109faa81ea7d5840e8d99b51b55b0e46cfa177f84e",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.dlss_d.dll",
+          "output": "sl.dlss_d.dll",
+          "sha256": "8dff36fd063094eb1f659e8d4dcd52c7423859a9c4a3df3796084c48412d60ac",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.dlss_g.dll",
+          "output": "sl.dlss_g.dll",
+          "sha256": "3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.interposer.dll",
+          "output": "sl.interposer.dll",
+          "sha256": "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.nis.dll",
+          "output": "sl.nis.dll",
+          "sha256": "f9f3873c00e2737b22df1bf7605d4fdc7978dbf2955df4e152c5b52aada13b79",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.nvperf.dll",
+          "output": "sl.nvperf.dll",
+          "sha256": "dc5a820b97943c4d697a9ddec59b0dcde86ecadc093b401cf55980f7f89be43b",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.pcl.dll",
+          "output": "sl.pcl.dll",
+          "sha256": "5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770",
+          "signer": "NVIDIA Corporation"
+        },
+        {
+          "entry": "bin/x64/sl.reflex.dll",
+          "output": "sl.reflex.dll",
+          "sha256": "443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122",
+          "signer": "NVIDIA Corporation"
+        }
+      ]
+    },
+    "addon": {
+      "label": "RenoDX DLSS add-on SF 26.1025.0009",
+      "version": "26.1025.0009",
+      "publisher": "RenoDX community, distributed by the RHI project",
+      "sourcePage": "https://github.com/RankFTW/rhi-repo/releases/tag/renodx-dlss-SF-26.1025.0009",
+      "url": "https://github.com/RankFTW/rhi-repo/releases/download/renodx-dlss-SF-26.1025.0009/renodx-dlss_SF_26.1025.0009.zip",
+      "fileName": "renodx-dlss_SF_26.1025.0009.zip",
+      "sha256": "9851d9fb959076d94f9877d34dc7cee82ce6591ce0df9a54f9d2a92ccaaa6b9a",
+      "bytes": 1385007,
+      "container": "zip",
+      "signed": false,
+      "files": [
+        {
+          "entry": "renodx-dlss.addon64",
+          "output": "renodx-dlss.addon64",
+          "sha256": "dd5ed7ba6773a6168390f3a53e757f09b563ecdf1a9f4fcdec6dd3129d93bace",
+          "signer": null
+        }
+      ]
+    }
+  },
+  "dlssFile": {
+    "output": "nvngx_dlssnr.dll",
+    "signer": "NVIDIA Corporation"
+  },
+  "knownHashes": {
+    "nvngx_dlssnr.dll": "2bc19bc09a7b89dd44f73e2ac0108fcc586e2154bdd0830f242f4f040e28789f"
+  }
+}

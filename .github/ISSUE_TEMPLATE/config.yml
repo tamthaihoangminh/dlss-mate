@@ -1,0 +1,7 @@
+# DLSS Mate is a hobby project and is not maintained. Nobody expects issues, so GitHub offers no
+# blank issue here. Whoever looks for one is told so, and shown where the code is.
+blank_issues_enabled: false
+contact_links:
+  - name: DLSS Mate is a hobby project, and is not maintained
+    url: https://github.com/tamthaihoangminh/dlss-mate#readme
+    about: No issues and no pull requests are expected. The code is there under the MIT licence, for anyone to change for themselves.

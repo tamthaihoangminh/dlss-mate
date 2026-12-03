@@ -1,0 +1,71 @@
+# How DLSS Mate is packaged for Windows.
+#
+# Nothing in here is trusted on its own: scripts/check-package.mjs looks at the finished app
+# and confirms the parts below that matter for safety.
+
+appId: com.dlssmate.app
+productName: DLSS Mate
+copyright: Copyright (c) 2026 DLSS Mate contributors
+
+directories:
+  buildResources: build
+  output: release
+
+# Only what the app runs goes into the package: the built code and the one library the main
+# process loads at run time. Everything the page needs is already bundled into out/.
+files:
+  - out/**
+  - package.json
+
+asar: true
+compression: maximum
+npmRebuild: false
+removePackageScripts: true
+
+publish: null
+
+# Switches inside the Electron runtime that are turned off for good. They cannot be changed
+# from the outside, not with an environment variable and not with a command line argument.
+electronFuses:
+  # The program cannot be made to run as a plain Node.js process.
+  runAsNode: false
+  # NODE_OPTIONS and the inspector cannot be used to inject code or to debug the app.
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  # The app loads only from its own archive, and refuses to run if that archive was changed.
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+  enableCookieEncryption: true
+  loadBrowserProcessSpecificV8Snapshot: false
+  # Pages shown from file addresses get no special privileges. DLSS Mate does not use them anyway.
+  grantFileProtocolExtraPrivileges: false
+
+win:
+  icon: build/icon.ico
+  executableName: DLSS Mate
+  # Starts as the person who double-clicked it, and never asks for administrator rights.
+  requestedExecutionLevel: asInvoker
+  artifactName: dlss-mate-${version}-${arch}-setup.${ext}
+  target:
+    - nsis
+
+nsis:
+  # An ordinary installer that asks where to put the app, for the current user only.
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  # It installs into the user's own folder, so it never needs the administrator prompt.
+  allowElevation: false
+  packElevateHelper: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DLSS Mate
+  runAfterFinish: false
+  # Uninstalling leaves the settings, the downloaded components and the DLSS 5 file copy in place.
+  deleteAppDataOnUninstall: false
+  # The app does not update itself, so the file that helps with that is not made.
+  differentialPackage: false
+  # One language keeps the installer small. Others can be added here.
+  installerLanguages:
+    - en-US
+  artifactName: dlss-mate-${version}-${arch}-setup.${ext}

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      # A few tests talk to the real Windows signature check, so they need Windows. GitHub's
+      # Windows server puts the modules of PowerShell 7 in front of those of Windows PowerShell,
+      # which then cannot load its own security module. With its own folder first it loads.
+      - name: Test
+        run: |
+          $own = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\Modules"
+          $env:PSModulePath = "$own;$env:PSModulePath"
+          npm test
+      - name: Build
+        run: npm run build
